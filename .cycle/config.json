@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "devcycle-test-bench",
+    "stack": {
+      "language": "typescript",
+      "framework": "none",
+      "test_runner": "jest",
+      "build_tool": "tsc",
+      "linter": "eslint",
+      "package_manager": "npm"
+    },
+    "commands": {
+      "test": "npx jest --passWithNoTests",
+      "build": "npx tsc --noEmit",
+      "lint": "npx eslint src/ --ext .ts"
+    }
+  },
+  "thresholds": {
+    "design_auto_approve": 0.85,
+    "plan_auto_approve": 0.80,
+    "execute_auto_proceed": 0.90,
+    "review_auto_approve": 0.90,
+    "ship_auto_merge": 0.95,
+    "gate_ask_threshold": 0.70
+  },
+  "limits": {
+    "max_heal_attempts": 3,
+    "max_parallel_phases": 3,
+    "meta_loop_interval": 5
+  },
+  "safe_commands": [
+    "git status", "git diff", "git log", "git branch",
+    "ls", "cat", "head", "tail", "find", "grep", "rg",
+    "wc", "diff", "sort", "uniq", "jq",
+    "npx jest", "npx tsc", "npx eslint", "npm test", "npm run build", "npm run lint"
+  ]
+}
